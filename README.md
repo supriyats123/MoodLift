@@ -1,266 +1,144 @@
-# 🎵 MoodiLft — AI-Powered Mood-Based Music Recommender
+🎵 MoodLift: Mood-Based Music Recommender
 
-https://github.com/supriyats123/MoodLift
+Sadness to Smiles, One Song at a Time.
 
-An intelligent music recommendation system that detects your mood through chat, camera, or manual selection and recommends personalized songs across multiple languages.
+🌐 Open the live demo
 
----
+MoodLift recommends songs in six languages based on your mood. Choose a mood, describe it in chat, or use your camera in the local setup.
 
-## ✨ Key Features
+About the live demo: Mood Selector and Chat Mode are available. Camera detection requires the full local setup. The demo runs on a free server, so the first visit after a break may take about a minute.
 
-### 🎭 **Mood Selector Mode**
-- Pick from 8 moods: Happy, Sad, Energetic, Calm, Romantic, Motivated, Party, Focus
-- Select from 6 languages: English, Hindi, Telugu, Tamil, Malayalam, Kannada
-- 1,156+ curated Spotify tracks with real-time playback
-- Adjustable recommendation count (1-50 songs)
+✨ Key Features
+🎭 Mood Selector
+8 moods: Happy, Sad, Energetic, Calm, Romantic, Motivated, Party, Focus
+6 languages: English, Hindi, Telugu, Tamil, Malayalam, Kannada
+1 to 50 recommendations, ranked by popularity
+Links that open each track in Spotify
+💬 Chat Mode
+Keyword-based mood detection ("I'm feeling happy", "I'm sad")
+Picks up language requests ("Give me Hindi sad songs")
+Remembers up to 10 recent exchanges per session
+Understands follow-ups such as "more songs"
+📷 Camera Mood Detection (local setup)
+Facial emotion analysis with DeepFace and OpenCV
+CLAHE image enhancement for difficult lighting
+Tries several face detectors if one fails
+Falls back to Calm when confidence is below 30%
+🎨 Interface
+MoodLift logo and purple theme
+Greeting based on the time of day
+Dark and light themes
+Poppins font and responsive layout
+Music library statistics
+💻 How to Use
+Mode	Steps
+Mood Selector	Open the home page, choose a language and mood, then click Get Recommendations
+Chat	Open /chat-page and type how you feel
+Camera	On the chat page, click Camera Mode, allow access, then Capture & Analyze
+Emotion Mapping
+Detected emotion	Music mood
+😊 Happy, 😮 Surprise	Happy
+😢 Sad	Sad
+😠 Angry	Energetic
+🤢 Disgust	Focus
+😐 Neutral, 😨 Fear	Calm
+🚀 Run Locally
 
-### 💬 **AI Chat Mode**
-- Natural language mood detection ("I'm feeling happy", "I'm sad")
-- Multi-language support with auto-detection ("Give me Hindi sad songs")
-- Conversation memory (context-aware, remembers previous moods)
-- Smart continuations ("more songs" intelligently repeats previous context)
-- Session-based conversation history
+You need: Python 3.11, Git, a modern browser, and a webcam for Camera Mode.
 
-### 📷 **Camera Mood Detection** (NEW)
-- Real-time facial expression analysis
-- AI-powered emotion recognition (DeepFace + OpenCV)
-- Instant mood mapping: happy, sad, angry, surprise → music recommendations
-- Privacy-first: images processed locally, never stored or transmitted
-- Fast processing with CLAHE image enhancement
-
-### 🎨 **Spotify-Inspired UI**
-- Dark/Light theme toggle with localStorage persistence
-- Spotify green (#1DB954) color scheme
-- Smooth animations and responsive design
-- Fully mobile-friendly interface
-- Real-time stats dashboard
-
----
-
-## 📋 Project Structure
-
-```
-Moodify/
-├── app.py                                    # Flask backend + all endpoints
-├── templates/
-│   ├── index.html                           # Mood selector interface
-│   └── chat.html                            # Chat + camera detection UI
-├── data/
-│   ├── spotify_mood_tracks.csv              # Dataset (English)
-│   └── spotify_mood_tracks_multilang.csv    # Dataset (Multi-language)
-├── notebooks/
-│   └── 1_data_collection.ipynb              # Data exploration & processing
-├── requirements.txt                         # Python dependencies
-├── Dockerfile                               # Docker configuration
-└── docker-compose.yml                       # Docker Compose setup
-```
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.9+
-- Webcam (for camera mode)
-- Modern web browser
-
-### Installation & Run
-
-```bash
-# 1. Clone repository
-git clone https://github.com/pradeepapalleti/Moodify.git
-cd Moodify
-
-# 2. Create virtual environment (optional but recommended)
+bash
+git clone https://github.com/supriyats123/MoodLift.git
+cd MoodLift
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# 3. Install dependencies
+source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# 4. Run the application
 python app.py
 
-# 5. Open browser and visit
-http://localhost:5000
-```
+Open http://localhost:5000. The first camera capture needs internet access to download the face-analysis models.
 
-### Docker Option
-```bash
-# Build and run with Docker Compose
-docker-compose up --build
+Docker
+bash
+docker compose up --build
+☁️ Deploy on Render
 
-# Or with Docker directly
-docker build -t moodify:latest .
-docker run -p 5000:5000 moodify:latest
-```
+This setup deploys the Mood Selector and Chat Mode.
 
-## 💻 How to Use
+Setting	Value
+Language	Python 3
+Build Command	pip install -r backend/requirements.txt
+Start Command	gunicorn app:app --bind 0.0.0.0:$PORT
+Environment variable	PYTHON_VERSION=3.11.9
+🛠️ Tech Stack
+Area	Technology
+Backend	Flask 3.0.3
+Data processing	Pandas 2.3.3, NumPy 2.2.6
+Computer vision	OpenCV 4.12.0
+Emotion detection	DeepFace 0.0.95
+Deep learning	TensorFlow 2.20.0, tf-keras
+Frontend	HTML, CSS, JavaScript
+Camera	Browser media API
+Data storage	CSV files
+Hosting	Render
+📊 Dataset
 
-### Option 1: 🎭 Mood Selector
-1. Go to **http://localhost:5000**
-2. Select a **language** (All Languages or specific language)
-3. Pick a **mood** (Happy, Sad, Energetic, etc.)
-4. Set **number of recommendations** (1-50)
-5. Click **"Get Recommendations"**
-6. Click any **"▶️ Play"** button to open track in Spotify
+The app uses data/spotify_mood_tracks_multilang.csv, with 1,156 tracks collected using the Spotify Web API.
 
-### Option 2: 💬 Chat Mode
-1. Go to **http://localhost:5000/chat-page**
-2. Type how you're feeling (examples: "I'm happy", "I want sad Hindi songs", "Give me energetic party music")
-3. The AI detects your mood and language automatically
-4. Get recommendations instantly
-5. Continue the conversation: "more songs", "different mood", etc.
-6. Conversation memory remembers your previous context
+Language	Tracks		Mood	Tracks
+English	246		Happy	164
+Hindi	205		Energetic	151
+Tamil	199		Sad	150
+Telugu	197		Focus	146
+Kannada	159		Calm	145
+Malayalam	150		Romantic	145
+			Motivated	133
+			Party	122
+📁 Project Structure
+MoodLift/
+├── app.py                   # Flask backend and endpoints
+├── templates/
+│   ├── index.html           # Mood selector
+│   └── chat.html            # Chat and camera
+├── static/
+│   └── logo.png             # MoodLift logo
+├── data/                    # Song datasets
+├── notebooks/               # Data collection
+├── backend/                 # Lightweight deployment requirements
+├── frontend/                # Separate static frontend
+├── requirements.txt         # Full dependencies
+├── Dockerfile
+└── docker-compose.yml
+🔗 API Endpoints
+Endpoint	Method	Purpose
+/	GET	Mood selector page
+/chat-page	GET	Chat and camera page
+/recommend	POST	Songs by mood and language
+/chat	POST	Mood detection from text
+/detect-emotion	POST	Mood detection from a camera image
+/stats	GET	Dataset statistics
 
-### Option 3: 📷 Camera Mode
-1. Go to **http://localhost:5000/chat-page**
-2. Click **"📷 Camera Mode"** button
-3. Allow camera access
-4. Make a facial expression (happy, sad, angry, etc.)
-5. Click **"📸 Capture & Analyze"**
-6. AI detects your emotion and recommends songs
-7. Click **"▶️ Play"** to open songs in Spotify
+Example:
 
-**Emotion Mapping:**
-- 😊 Happy/Surprised → Happy music
-- 😢 Sad → Sad/Romantic songs
-- 😠 Angry/Disgusted → Energetic tracks
-- 😐 Neutral/Fear → Calm/Focus music
-
-## 🛠️ Tech Stack
-
-| Component | Technology | Version |
-|-----------|------------|---------|
-| **Backend** | Flask | 3.0.3 |
-| **Data Processing** | Pandas, NumPy | 2.3.3, 2.2.6 |
-| **Computer Vision** | OpenCV | 4.12.0 |
-| **Emotion Detection** | DeepFace | 0.0.95 |
-| **Deep Learning** | TensorFlow, tf-keras | 2.20.0 |
-| **Frontend** | HTML5, CSS3, JavaScript | ES6+ |
-| **Camera** | WebRTC API | Browser Native |
-| **Containerization** | Docker, Docker Compose | Latest |
-| **API** | Spotify Web Search | REST |
-| **Database** | CSV (Pandas) | - |
-
-## 📊 Dataset Overview
-
-- **Total Tracks:** 1,156+ unique songs
-- **Languages:** 
-  - English (246)
-  - Hindi (205)
-  - Tamil (199)
-  - Telugu (197)
-  - Kannada (159)
-  - Malayalam (150)
-- **Moods:** Happy (164), Energetic (151), Sad (150), Focus (146), Calm (145), Romantic (145), Motivated (133), Party (122)
-- **Track Features:** Track ID, Name, Artist, Album, Duration, Popularity Score, Language, Mood
-- **Source:** Spotify Web API + Curated Selection
-- **Files:** 
-  - `spotify_mood_tracks.csv` (English only)
-  - `spotify_mood_tracks_multilang.csv` (Multi-language)
-
-## 🔗 API Endpoints
-
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/` | GET | Mood selector interface |
-| `/chat-page` | GET | Chat + camera detection interface |
-| `/recommend` | POST | Get recommendations by mood & language |
-| `/chat` | POST | Natural language chat with mood detection |
-| `/detect-emotion` | POST | Facial emotion detection from camera image |
-| `/stats` | GET | Dataset statistics (moods, languages, artists) |
-
-### Example Requests
-
-**Get Recommendations:**
-```bash
-curl -X POST http://localhost:5000/recommend \
+bash
+curl -X POST https://moodlift-p219.onrender.com/recommend \
   -H "Content-Type: application/json" \
   -d '{"mood": "Happy", "language": "English", "num_songs": 10}'
-```
-
-**Chat Mode:**
-```bash
-curl -X POST http://localhost:5000/chat \
-  -H "Content-Type: application/json" \
-  -d '{"message": "I am feeling happy", "language": null, "num_songs": 5}'
-```
-
-**Get Stats:**
-```bash
-curl http://localhost:5000/stats
-```
-
-## 🔒 Privacy & Security
-
-- ✅ **Local Processing:** All facial analysis happens in your browser/server (no cloud)
-- ✅ **No Data Storage:** Camera images are processed instantly and never saved
-- ✅ **No External Transmission:** Images never leave your device
-- ✅ **Session Privacy:** Conversation history is session-based, not persisted to disk
-- ✅ **Open Source:** Full code transparency for security audit
-
-## 🎨 UI/UX Features
-
-- **Color Scheme:** Spotify green (#1DB954), Dark gray (#121212), Light accents (#b3b3b3)
-- **Theme Toggle:** 🌙 Dark / ☀️ Light modes with localStorage persistence
-- **Animations:** Smooth fade-ins, hover effects, spinning loaders
-- **Responsive Layout:** CSS Grid & Flexbox for mobile/tablet/desktop
-- **Interactive Elements:**
-  - Mood selection buttons with active states
-  - Language selector with badge counts
-  - Real-time stats dashboard
-  - Song cards with artist/album info
-  - Play buttons linking directly to Spotify
-  - Full album search links
-- **Accessibility:** Semantic HTML, proper contrast ratios, keyboard navigation
-
-## 🔧 Advanced Features
-
-- **Conversation Memory:** Stores up to 10 recent exchanges per session
-- **Language Detection:** Regex patterns to detect language from user text ("Hindi songs", "Tamil music")
-- **Mood Synonyms:** Maps colloquial mood expressions to mood categories
-- **Smart Continuations:** "more songs" automatically repeats the previous mood/language
-- **Image Enhancement:** CLAHE (Contrast Limited Adaptive Histogram Equalization) for better face detection in poor lighting
-- **Multiple Face Detectors:** Falls back through RetinaFace → MTCNN → OpenCV → SSD if one fails
-- **Lazy Loading:** TensorFlow and DeepFace only imported when camera is used (faster startup)
-- **Confidence Thresholds:** Emotion detection only accepted if confidence > 30%
-
-## 📝 Credits & References
-
-- **Data:** Spotify Web API for track metadata
-- **Facial Recognition:** DeepFace (Facebook Research)
-- **Computer Vision:** OpenCV library
-- **Deep Learning Framework:** TensorFlow & Keras
-- **Backend Framework:** Flask
-- **Design Inspiration:** Spotify official brand guidelines
-- **Dataset Curation:** Manual selection and validation
-
-## 📄 License
+🔒 Privacy
+Camera images are sent to the Flask server for analysis. The app code does not save them.
+Chat history is held in server memory and cleared when the server restarts.
+📝 Credits
+DeepFace for emotion analysis
+OpenCV, TensorFlow and Flask
+Spotify Web API for track information
+📄 License
 
 This project is open-source and available under the MIT License.
 
-## 🤝 Contributing
+🤝 Contributing
 
-Contributions are welcome! Feel free to:
-- Report bugs and issues
-- Suggest new features
-- Improve documentation
-- Optimize performance
-- Add more languages/moods
+Bug reports and suggestions are welcome through GitHub Issues.
 
-## 📧 Contact & Support
+Author: supriyats123
 
-For issues, feature requests, or questions:
-- GitHub Issues: [pradeepapalleti/Moodify](https://github.com/pradeepapalleti/Moodify/issues)
-- Email: pradeepapalleti@example.com
+Last updated: November 2026
 
----
-
-## 🎉 Enjoy Moodify!
-
-Match your mood with perfect songs — **type it, select it, or just show your face!** 🎶✨
-
-**Current Version:** 2.0 (with Camera Detection)  
-**Last Updated:** December 2025  
-**Status:** Active Development
+🎶 Enjoy MoodLift!
