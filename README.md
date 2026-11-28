@@ -1,6 +1,6 @@
-# 🎵 Moodify — AI-Powered Mood-Based Music Recommender
+# 🎵 MoodiLft — AI-Powered Mood-Based Music Recommender
 
-https://moodify-gso9.onrender.com/
+https://github.com/supriyats123/MoodLift
 
 An intelligent music recommendation system that detects your mood through chat, camera, or manual selection and recommends personalized songs across multiple languages.
 
